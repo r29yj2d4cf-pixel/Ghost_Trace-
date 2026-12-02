@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <title>Username Search — Résultats</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-symbol">D</span><span>DARKTRACE <b>OSINT</b></span></a>
+    <nav><a href="index.html">Accueil</a><a href="identity-search.html">Identity Search</a><a href="guide.html">Guide</a></nav>
+    <a class="header-back" href="index.html">← Nouvelle recherche</a>
+  </header>
+  <main class="container page-main">
+    <div class="eyebrow"><span class="eyebrow-line"></span> USERNAME SEARCH / RESULTS</div>
+    <div class="page-title-row"><div><h1>Profils <em>à vérifier.</em></h1><p class="hero-copy">Les liens ci-dessous ouvrent des pages publiques ou des recherches sur les plateformes.</p></div><div class="query-pill" id="queryPill">@pseudo</div></div>
+    <div class="notice"><strong>Important</strong><p>Un lien proposé ne prouve pas qu'un compte existe ni qu'il appartient à une personne précise. Vérifie le profil sur la plateforme et ne conclus pas sur la seule ressemblance du pseudo.</p></div>
+    <section class="results-panel">
+      <div class="section-head"><span>PLATEFORMES</span><span id="platformCount">0 LIENS</span></div>
+      <div id="platformResults" class="result-grid" aria-live="polite"></div>
+    </section>
+    <p class="micro-note bottom-note">Les plateformes peuvent changer leurs URL ou exiger une connexion. DARKTRACE n'accède pas à leurs données privées.</p>
+  </main>
+  <footer class="site-footer"><span>© DARKTRACE OSINT</span><span>PUBLIC LINKS · MANUAL REVIEW</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

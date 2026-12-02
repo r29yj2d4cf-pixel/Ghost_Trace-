@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="DARKTRACE OSINT — outils de recherche de profils publics et de sources ouvertes, avec respect de la vie privée.">
+  <title>DARKTRACE OSINT — Accueil</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-symbol">D</span><span>DARKTRACE <b>OSINT</b></span></a>
+    <nav><a href="index.html" aria-current="page">Accueil</a><a href="identity-search.html">Identity Search</a><a href="guide.html">Guide</a></nav>
+    <span class="status"><i></i> PUBLIC SOURCES</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> OPEN SOURCE INTELLIGENCE</div>
+      <h1>Explore les <em>sources publiques.</em></h1>
+      <p class="hero-copy">Un tableau de bord simple pour retrouver des profils publics par pseudo et organiser des sources ouvertes ou autorisées.</p>
+    </section>
+
+    <section class="tool-grid" aria-label="Outils">
+      <article class="tool-card primary-card">
+        <div class="card-top"><span class="tool-icon">@</span><span class="tag">01 / PROFILS</span></div>
+        <h2>Username Search</h2>
+        <p>Prépare des liens vers les pages de profils de plateformes courantes. Les résultats restent à vérifier manuellement.</p>
+        <form id="usernameForm" class="search-form">
+          <label for="username">PSEUDO</label>
+          <div class="search-control">
+            <span aria-hidden="true">@</span>
+            <input id="username" name="username" type="text" maxlength="60" autocomplete="off" placeholder="exemple_pseudo" required>
+            <button type="submit">Rechercher <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <p class="micro-note">Aucune connexion à un compte social n'est requise.</p>
+      </article>
+
+      <article class="tool-card">
+        <div class="card-top"><span class="tool-icon">⌕</span><span class="tag">02 / SOURCES</span></div>
+        <h2>Identity Search</h2>
+        <p>Organise des informations professionnelles publiques ou fournies avec autorisation, avec les liens qui les documentent.</p>
+        <a class="text-link" href="identity-search.html">Ouvrir Identity Search <span>↗</span></a>
+      </article>
+
+      <article class="tool-card">
+        <div class="card-top"><span class="tool-icon">▤</span><span class="tag">03 / MÉTHODE</span></div>
+        <h2>Guide de recherche</h2>
+        <p>Apprends à vérifier une source, éviter les homonymes et distinguer un résultat confirmé d'une simple piste.</p>
+        <a class="text-link" href="guide.html">Consulter le guide <span>↗</span></a>
+      </article>
+    </section>
+
+    <section class="privacy-strip">
+      <span class="privacy-icon">✓</span>
+      <div><strong>Respect de la vie privée</strong><p>Le site ne cherche pas à révéler des données sensibles ou privées. Les recherches sont des pistes publiques et les informations doivent être vérifiées à leur source.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© DARKTRACE OSINT</span><span>STATIC SITE · GITHUB PAGES</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

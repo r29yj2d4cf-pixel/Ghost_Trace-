@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <title>Identity Search — DARKTRACE</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-symbol">D</span><span>DARKTRACE <b>OSINT</b></span></a>
+    <nav><a href="index.html">Accueil</a><a href="identity-search.html" aria-current="page">Identity Search</a><a href="guide.html">Guide</a></nav>
+    <a class="header-back" href="index.html">← Accueil</a>
+  </header>
+  <main class="container page-main">
+    <div class="eyebrow"><span class="eyebrow-line"></span> PUBLIC / AUTHORIZED SOURCES</div>
+    <h1>Identity <em>Search.</em></h1>
+    <p class="hero-copy">Une fiche pour structurer des informations professionnelles publiques, tes propres informations, ou des éléments partagés avec autorisation.</p>
+    <div class="notice"><strong>Limites du module</strong><p>Ce module ne fait pas de recherche inversée de personnes et ne collecte pas de date de naissance, adresse personnelle, téléphone privé, e-mail privé, IP, NIR, coordonnées bancaires ou localisation personnelle. Il n'infère pas une identité à partir d'un nom.</p></div>
+    <section class="form-panel">
+      <div class="section-head"><span>FICHE DE SOURCES</span><span>SAISIE LOCALE</span></div>
+      <form id="identityForm" class="identity-form">
+        <div class="field"><label for="fullName">NOM PUBLIC / NOM PROFESSIONNEL</label><input id="fullName" maxlength="100" placeholder="Nom public ou professionnel"></div>
+        <div class="field"><label for="occupation">FONCTION / ACTIVITÉ</label><input id="occupation" maxlength="120" placeholder="Ex. artiste, auteur, entreprise"></div>
+        <div class="field full"><label for="summary">INFORMATIONS PROFESSIONNELLES PUBLIÉES</label><textarea id="summary" rows="4" maxlength="1500" placeholder="Résumé factuel basé sur des sources publiques ou autorisées"></textarea></div>
+        <div class="field full"><label for="source1">SOURCE 1 — URL</label><input id="source1" type="url" inputmode="url" placeholder="https://..."></div>
+        <div class="field full"><label for="source2">SOURCE 2 — URL</label><input id="source2" type="url" inputmode="url" placeholder="https://..."></div>
+        <div class="field full"><label for="source3">SOURCE 3 — URL</label><input id="source3" type="url" inputmode="url" placeholder="https://..."></div>
+        <div class="form-actions full"><button type="submit" class="button-primary">Créer l'aperçu</button><button type="button" id="clearIdentity" class="button-ghost">Effacer</button><button type="button" id="exportIdentity" class="button-ghost" disabled>Exporter JSON</button></div>
+      </form>
+      <div id="identityPreview" class="preview-box" aria-live="polite"><span class="preview-label">APERÇU</span><p>Aucune fiche créée.</p></div>
+    </section>
+    <p class="micro-note bottom-note">Les champs sont traités dans ton navigateur. Ce site statique n'envoie pas les informations saisies à un serveur.</p>
+  </main>
+  <footer class="site-footer"><span>© DARKTRACE OSINT</span><span>LOCAL FORM · NO SERVER STORAGE</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
