@@ -54,6 +54,24 @@
       </article>
     </section>
 
+    <section class="name-search-panel" id="name-search">
+      <div class="name-search-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> 04 / PUBLIC WEB SEARCH</div>
+          <h2>Name <em>Search</em></h2>
+          <p>Recherche des pages publiques à partir d'un nom. Les liens ouvrent des recherches externes, sans collecte ni extraction automatique de données personnelles.</p>
+        </div>
+        <span class="tag">WEB SOURCES</span>
+      </div>
+      <form id="nameSearchForm" class="name-search-form">
+        <div class="field"><label for="nameFirst">PRÉNOM</label><input id="nameFirst" name="firstName" maxlength="60" autocomplete="off" placeholder="Prénom" required></div>
+        <div class="field"><label for="nameLast">NOM</label><input id="nameLast" name="lastName" maxlength="60" autocomplete="off" placeholder="Nom" required></div>
+        <div class="field"><label for="nameArea">VILLE / RÉGION (FACULTATIF)</label><input id="nameArea" name="area" maxlength="80" autocomplete="off" placeholder="Ville ou région"></div>
+        <button type="submit" class="button-primary">Lancer les recherches ↗</button>
+      </form>
+      <p class="micro-note">Utilise uniquement des informations publiques ou des recherches que tu es autorisé à effectuer. Les homonymes sont fréquents : vérifie les sources et ne cherche pas à exposer des coordonnées privées.</p>
+    </section>
+
     <section class="privacy-strip">
       <span class="privacy-icon">✓</span>
       <div><strong>Respect de la vie privée</strong><p>Le site ne cherche pas à révéler des données sensibles ou privées. Les recherches sont des pistes publiques et les informations doivent être vérifiées à leur source.</p></div>

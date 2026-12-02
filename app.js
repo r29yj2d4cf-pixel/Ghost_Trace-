@@ -162,3 +162,67 @@ if (identityForm) {
     URL.revokeObjectURL(objectUrl);
   });
 }
+
+
+/* Name Search: creates search-engine links only; no scraping or personal-data aggregation. */
+const nameSearchForm = document.getElementById("nameSearchForm");
+if (nameSearchForm) {
+  nameSearchForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const first = document.getElementById("nameFirst").value.trim().slice(0, 60);
+    const last = document.getElementById("nameLast").value.trim().slice(0, 60);
+    const area = document.getElementById("nameArea").value.trim().slice(0, 80);
+    if (!first || !last) return;
+    const params = new URLSearchParams({ first, last });
+    if (area) params.set("area", area);
+    window.location.href = `name-results.html?${params.toString()}`;
+  });
+}
+
+const nameResults = document.getElementById("nameResults");
+if (nameResults) {
+  const params = new URLSearchParams(window.location.search);
+  const first = (params.get("first") || "").trim().slice(0, 60);
+  const last = (params.get("last") || "").trim().slice(0, 60);
+  const area = (params.get("area") || "").trim().slice(0, 80);
+  const displayName = [first, last].filter(Boolean).join(" ");
+  const query = [displayName, area].filter(Boolean).join(" ");
+  const pill = document.getElementById("nameQueryPill");
+  const count = document.getElementById("nameSourceCount");
+  if (pill) pill.textContent = displayName || "Nom manquant";
+  const sources = [
+    ["Google — pages publiques", `https://www.google.com/search?q=${encodeURIComponent('"' + displayName + '"' + (area ? " " + area : "") + " public profile")}`],
+    ["Bing — recherche web", `https://www.bing.com/search?q=${encodeURIComponent('"' + displayName + '"' + (area ? " " + area : ""))}`],
+    ["DuckDuckGo — recherche web", `https://duckduckgo.com/?q=${encodeURIComponent('"' + displayName + '"' + (area ? " " + area : ""))}`],
+    ["LinkedIn — profils professionnels", `https://www.google.com/search?q=${encodeURIComponent('site:linkedin.com/in "' + displayName + '"' + (area ? " " + area : ""))}`],
+    ["GitHub — profils publics", `https://github.com/search?q=${encodeURIComponent(displayName)}&type=users`],
+    ["Instagram — pages publiques", `https://www.google.com/search?q=${encodeURIComponent('site:instagram.com "' + displayName + '"' + (area ? " " + area : ""))}`],
+    ["TikTok — pages publiques", `https://www.google.com/search?q=${encodeURIComponent('site:tiktok.com "' + displayName + '"' + (area ? " " + area : ""))}`],
+    ["X — pages publiques", `https://www.google.com/search?q=${encodeURIComponent('site:x.com "' + displayName + '"' + (area ? " " + area : ""))}`],
+    ["Presse et articles", `https://news.google.com/search?q=${encodeURIComponent('"' + displayName + '"' + (area ? " " + area : ""))}`]
+  ];
+  if (!first || !last) {
+    const message = document.createElement("p");
+    message.className = "empty-state";
+    message.textContent = "Nom ou prénom manquant. Retourne à l'accueil pour lancer une recherche.";
+    nameResults.append(message);
+  } else {
+    if (count) count.textContent = `${sources.length} SOURCES`;
+    sources.forEach(([label, url]) => {
+      const card = document.createElement("article");
+      card.className = "result-card";
+      const title = document.createElement("strong");
+      title.textContent = label;
+      const status = document.createElement("span");
+      status.className = "status-pending";
+      status.textContent = "Recherche externe";
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Ouvrir la recherche ↗";
+      card.append(title, status, link);
+      nameResults.append(card);
+    });
+  }
+}

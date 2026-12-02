@@ -85,3 +85,17 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .guide-list p{font-size:12px;color:#a6a6b0;line-height:1.7;margin:0}
 @media(max-width:800px){.site-header{flex-wrap:wrap}.site-header nav{order:3;width:100%;justify-content:center;padding:8px 0 2px}.status{display:none}.tool-grid{grid-template-columns:1fr 1fr}.primary-card{grid-column:span 2}.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.site-header{padding:13px 18px}.brand{font-size:11px}.header-back{font-size:10px}.container{width:calc(100% - 30px)}.hero{padding-top:48px}.tool-grid{grid-template-columns:1fr}.primary-card{grid-column:auto}.tool-card{min-height:0}.page-title-row{align-items:flex-start;flex-direction:column}.query-pill{margin-bottom:5px}.result-grid{grid-template-columns:1fr}.identity-form{grid-template-columns:1fr}.field.full,.form-actions.full{grid-column:auto}.search-control{flex-wrap:wrap}.search-control input{min-width:130px}.search-control button{width:100%}.site-footer{flex-direction:column;align-items:center;text-align:center}.privacy-strip{margin-bottom:48px}}
+
+/* Name Search tool */
+.name-search-panel{position:relative;margin:0 0 25px;padding:24px;background:linear-gradient(145deg,#16161e,#0f0f15);border:1px solid #63313a;border-radius:13px;box-shadow:0 18px 55px #0003}
+.name-search-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:20px}
+.name-search-heading h2{font-size:26px;letter-spacing:-.04em;margin:12px 0 8px}
+.name-search-heading h2 em{font-style:normal;color:var(--red)}
+.name-search-heading p{max-width:680px;color:#a6a6b0;font-size:12px;line-height:1.75;margin:0}
+.name-search-form{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;align-items:end;gap:12px}
+.name-search-form .field label{display:block;margin-bottom:8px;color:#b6b6c0}
+.name-search-form input{width:100%;background:#09090e;border:1px solid #34343e;border-radius:6px;color:white;padding:13px 12px;font:12px Manrope,Arial,sans-serif;outline:0}
+.name-search-form input:focus{border-color:#a73540;box-shadow:0 0 0 2px #a7354018}
+.name-search-form button{height:42px}
+@media(max-width:800px){.name-search-form{grid-template-columns:1fr 1fr}.name-search-form button{grid-column:1/-1}}
+@media(max-width:540px){.name-search-panel{padding:18px}.name-search-heading{flex-direction:column}.name-search-form{grid-template-columns:1fr}.name-search-form button{grid-column:auto;width:100%}}
